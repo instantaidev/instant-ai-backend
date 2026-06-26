@@ -1,0 +1,39 @@
+# Kafka topic definitions
+# Apply with: kafka-topics.sh --bootstrap-server localhost:9092 --create ...
+
+topics:
+  - name: booking.initiated
+    partitions: 3
+    replication_factor: 1
+    config:
+      retention.ms: 604800000        # 7 days
+
+  - name: payment.requested
+    partitions: 3
+    replication_factor: 1
+    config:
+      retention.ms: 604800000
+
+  - name: payment.confirmed
+    partitions: 3
+    replication_factor: 1
+    config:
+      retention.ms: 604800000
+
+  - name: notification.send
+    partitions: 6
+    replication_factor: 1
+    config:
+      retention.ms: 86400000         # 1 day
+
+  - name: booking.status.update
+    partitions: 3
+    replication_factor: 1
+    config:
+      retention.ms: 86400000
+
+  - name: user.intent.received
+    partitions: 6
+    replication_factor: 1
+    config:
+      retention.ms: 3600000          # 1 hour — ephemeral intent events
