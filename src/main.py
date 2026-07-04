@@ -4,6 +4,7 @@ from src.config import settings
 from src.cache.redis_client import get_redis_pool, close_redis_pool
 from src.api.routes.auth import router as auth_router
 from src.api.routes.users import router as users_router
+from src.api.exception_handlers import add_exception_handlers
 from contextlib import asynccontextmanager
 
 
@@ -20,8 +21,15 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Register exception handlers
+add_exception_handlers(app)
+
 app.include_router(auth_router,prefix="/api/v1")
 app.include_router(users_router,prefix="/api/v1")
+
+@app.get("/")
+def health():
+    return {"status": "ok"}
 
 @app.get("/health")
 def health():
