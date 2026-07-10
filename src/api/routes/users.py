@@ -6,7 +6,7 @@ from src.db.repositories import user_repo
 from src.middleware.auth import get_current_user
 from src.models.user import (
     UpdateLocationRequest,
-    UpdatePermissionsRequest,
+    UpdatePermissionsRequest, UpdateSettingsRequest,
     UserResponse,
 )
 router = APIRouter(prefix="/users", tags=["Users"])
@@ -33,6 +33,16 @@ async def get_me(current_user: dict = Depends(get_current_user)):
         user_services_selection_list=user.user_services_selection_list,
         user_channel=user.user_channel,
         user_created_at=user.user_created_at,
+        user_smart_suggestions=user.user_smart_suggestions,
+        user_personalization=user.user_personalization,
+        user_auto_booking=user.user_auto_booking,
+        user_conversation_memory=user.user_conversation_memory,
+        user_dark_mode=user.user_dark_mode,
+        user_language=user.user_language,
+        user_region=user.user_region,
+        user_booking_updates=user.user_booking_updates,
+        user_promotional_offers=user.user_promotional_offers,
+        user_ai_recommendations=user.user_ai_recommendations,
     )
 
 
@@ -62,6 +72,16 @@ async def update_me(
         user_services_selection_list=user.user_services_selection_list,
         user_channel=user.user_channel,
         user_created_at=user.user_created_at,
+        user_smart_suggestions=user.user_smart_suggestions,
+        user_personalization=user.user_personalization,
+        user_auto_booking=user.user_auto_booking,
+        user_conversation_memory=user.user_conversation_memory,
+        user_dark_mode=user.user_dark_mode,
+        user_language=user.user_language,
+        user_region=user.user_region,
+        user_booking_updates=user.user_booking_updates,
+        user_promotional_offers=user.user_promotional_offers,
+        user_ai_recommendations=user.user_ai_recommendations,
     )
 # ── PATCH /users/me/location ─────────────────────────────────────────────────
 @router.patch("/me/location", response_model=UserResponse)
@@ -88,11 +108,21 @@ async def update_location(
         user_services_selection_list=user.user_services_selection_list,
         user_channel=user.user_channel,
         user_created_at=user.user_created_at,
+        user_smart_suggestions=user.user_smart_suggestions,
+        user_personalization=user.user_personalization,
+        user_auto_booking=user.user_auto_booking,
+        user_conversation_memory=user.user_conversation_memory,
+        user_dark_mode=user.user_dark_mode,
+        user_language=user.user_language,
+        user_region=user.user_region,
+        user_booking_updates=user.user_booking_updates,
+        user_promotional_offers=user.user_promotional_offers,
+        user_ai_recommendations=user.user_ai_recommendations,
     )
 # ── PATCH /users/me/permissions ──────────────────────────────────────────────
 @router.patch("/me/permissions", response_model=UserResponse)
 async def update_permissions(
-    body: UpdatePermissionsRequest,
+    body: UpdatePermissionsRequest, UpdateSettingsRequest,
     current_user: dict = Depends(get_current_user),
 ):
     update_data = body.model_dump(exclude_none=True)
@@ -113,6 +143,16 @@ async def update_permissions(
         user_services_selection_list=user.user_services_selection_list,
         user_channel=user.user_channel,
         user_created_at=user.user_created_at,
+        user_smart_suggestions=user.user_smart_suggestions,
+        user_personalization=user.user_personalization,
+        user_auto_booking=user.user_auto_booking,
+        user_conversation_memory=user.user_conversation_memory,
+        user_dark_mode=user.user_dark_mode,
+        user_language=user.user_language,
+        user_region=user.user_region,
+        user_booking_updates=user.user_booking_updates,
+        user_promotional_offers=user.user_promotional_offers,
+        user_ai_recommendations=user.user_ai_recommendations,
     )
 # ── PATCH /users/me/services ─────────────────────────────────────────────────
 @router.patch("/me/services", response_model=UserResponse)
@@ -139,6 +179,16 @@ async def update_services(
         user_services_selection_list=user.user_services_selection_list,
         user_channel=user.user_channel,
         user_created_at=user.user_created_at,
+        user_smart_suggestions=user.user_smart_suggestions,
+        user_personalization=user.user_personalization,
+        user_auto_booking=user.user_auto_booking,
+        user_conversation_memory=user.user_conversation_memory,
+        user_dark_mode=user.user_dark_mode,
+        user_language=user.user_language,
+        user_region=user.user_region,
+        user_booking_updates=user.user_booking_updates,
+        user_promotional_offers=user.user_promotional_offers,
+        user_ai_recommendations=user.user_ai_recommendations,
     )
 # ── DELETE /users/me ─────────────────────────────────────────────────────────
 @router.delete("/me", status_code=status.HTTP_200_OK)

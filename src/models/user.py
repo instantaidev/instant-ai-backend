@@ -37,6 +37,18 @@ class User(BaseModel):
     user_refresh_token: Optional[str] = None
     user_deleted_at: Optional[datetime] = None
     
+    # AI Features & Settings
+    user_smart_suggestions: bool = True
+    user_personalization: bool = True
+    user_auto_booking: bool = True
+    user_conversation_memory: bool = True
+    user_dark_mode: str = "System"
+    user_language: str = "English (US)"
+    user_region: str = "United States"
+    user_booking_updates: bool = True
+    user_promotional_offers: bool = False
+    user_ai_recommendations: bool = True
+    
     
 # ── API Request Models ───────────────────────────────────────────────────────
 class RegisterRequest(BaseModel):
@@ -82,6 +94,19 @@ class UpdatePermissionsRequest(BaseModel):
     user_location_access: Optional[bool] = None
     
     
+class UpdateSettingsRequest(BaseModel):
+    user_smart_suggestions: Optional[bool] = None
+    user_personalization: Optional[bool] = None
+    user_auto_booking: Optional[bool] = None
+    user_conversation_memory: Optional[bool] = None
+    user_dark_mode: Optional[str] = None
+    user_language: Optional[str] = None
+    user_region: Optional[str] = None
+    user_booking_updates: Optional[bool] = None
+    user_promotional_offers: Optional[bool] = None
+    user_ai_recommendations: Optional[bool] = None
+    
+    
 class UpdateLocationRequest(BaseModel):
     user_location: Optional[str] = None
     user_latitude: Optional[float] = None
@@ -104,6 +129,18 @@ class UserResponse(BaseModel):
     user_services_selection_list: list[str]
     user_channel: str
     user_created_at: Optional[datetime] = None
+    
+    # AI Features & Settings
+    user_smart_suggestions: bool
+    user_personalization: bool
+    user_auto_booking: bool
+    user_conversation_memory: bool
+    user_dark_mode: str
+    user_language: str
+    user_region: str
+    user_booking_updates: bool
+    user_promotional_offers: bool
+    user_ai_recommendations: bool
     
     
 class TokenResponse(BaseModel):
